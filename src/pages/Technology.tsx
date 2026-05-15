@@ -242,7 +242,7 @@ const Technology: React.FC = () => {
                 </div>
 
                 {/* Write-up */}
-                <div className="flex flex-col gap-4 items-center lg:gap-3 lg:text-start md:px-0 px-6 ">
+                <div className="flex flex-col gap-4 items-center lg:gap-3 lg:items-start lg:text-start md:px-0 px-6 ">
                   <div className="flex flex-col md:gap-0 gap-1">
                     {" "}
                     <h4 className="lg:tracking-[3px] text-[#FFFFFF]/51 lg:text-[32px] font-bellefair font-normal uppercase text-[18px] md:text-[24px] ">
