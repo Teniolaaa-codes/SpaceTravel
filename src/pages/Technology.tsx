@@ -8,6 +8,14 @@ import type { Technology as TechnologyType } from "../typescript/space";
 */
 import { motion, AnimatePresence } from "framer-motion";
 
+// ✅ CHANGED: import the images so Vite bundles them correctly on deploy
+import launchVehiclePortrait from "../assets/technology/image-launch-vehicle-portrait.jpg";
+import launchVehicleLandscape from "../assets/technology/image-launch-vehicle-landscape.jpg";
+import spaceportPortrait from "../assets/technology/image-spaceport-portrait.jpg";
+import spaceportLandscape from "../assets/technology/image-spaceport-landscape.jpg";
+import capsulePortrait from "../assets/technology/image-space-capsule-portrait.jpg";
+import capsuleLandscape from "../assets/technology/image-space-capsule-landscape.jpg";
+
 const Technology: React.FC = () => {
   /*
     UPDATED:
@@ -25,6 +33,22 @@ const Technology: React.FC = () => {
     Current active technology
   */
   const technology = Data.technology[activeIndex] as TechnologyType;
+
+  // ✅ CHANGED: map imported images to the existing JSON order
+  const technologyImages = [
+    {
+      portrait: launchVehiclePortrait,
+      landscape: launchVehicleLandscape,
+    },
+    {
+      portrait: spaceportPortrait,
+      landscape: spaceportLandscape,
+    },
+    {
+      portrait: capsulePortrait,
+      landscape: capsuleLandscape,
+    },
+  ];
 
   /*
      UPDATED:
@@ -219,7 +243,7 @@ const Technology: React.FC = () => {
 
                 {/* Write-up */}
                 <div className="flex flex-col gap-4 items-center lg:gap-3 lg:text-start md:px-0 px-6 ">
-                  <div className="flex flex-col md:gap-0 gap-1 ">
+                  <div className="flex flex-col md:gap-0 gap-1">
                     {" "}
                     <h4 className="lg:tracking-[3px] text-[#FFFFFF]/51 lg:text-[32px] font-bellefair font-normal uppercase text-[18px] md:text-[24px] ">
                       THE TERMINOLOGY…
@@ -246,11 +270,11 @@ const Technology: React.FC = () => {
                 <picture className="w-full">
                   <source
                     media="(min-width:1024px)"
-                    srcSet={technology.images.portrait}
+                    srcSet={technologyImages[activeIndex].portrait}
                   />
 
                   <img
-                    src={technology.images.landscape}
+                    src={technologyImages[activeIndex].landscape}
                     alt={technology.name}
                     className="lg:w-152 "
                   />
